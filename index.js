@@ -87,20 +87,20 @@ app.use(express.json())
    
 // })                                                       (5)
 
-app.get("/users/filter", async (req, res) => {
-    const { minAge } = req.query;
-    const users = await readUsers();
+// app.get("/users/filter", async (req, res) => {
+//     const { minAge } = req.query;
+//     const users = await readUsers();
 
-    const filteredUsers = users.filter(
-        user => user.age >= Number(minAge)
-    );
+//     const filteredUsers = users.filter(
+//         user => user.age >= Number(minAge)
+//     );
 
-    if (filteredUsers.length === 0) {
-        return res.status(404).json({ message: "no user found" });
-    }
+//     if (filteredUsers.length === 0) {
+//         return res.status(404).json({ message: "no user found" });
+//     }
 
-    return res.json({ message: "Done", users: filteredUsers });
-});
+//     return res.json({ message: "Done", users: filteredUsers });
+// });                                                       (6)
 
 // app.get("/users/:id",async(req,res)=>{
 //     const {id}= req.params
